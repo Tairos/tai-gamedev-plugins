@@ -1,0 +1,30 @@
+---
+name: quick
+description: A small change to a tai-unity game - a quick plan in chat, then the change, a compile check and per-feature commits on its own branch.
+compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
+argument-hint: "<small change>"
+disable-model-invocation: true
+---
+
+Small change: $ARGUMENTS
+
+_Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
+
+1. **Quick plan**, then wait for "go" (in a night run, don't wait):
+
+   ```
+   QUICK — <title>
+   What: <one line> · Feature: <Feature> · Files: <paths>
+   Try it by: <one line>
+   ```
+
+   Bigger than Small (a new file, prefab, config, feature or link between features)? Propose `/tai-unity:plan` instead.
+2. **On "go":** branch `quick/short-name` from `main`, or stay on the plan branch if the change belongs to a plan in
+   progress. Make the change yourself, following the rules it touches (`../../rules/`). If a number
+   changes, update the "Tweak it" table in the feature's README; if a name or method changes, update the README too.
+3. **If it touches async code, state, spawning or lifetimes**, run the checker on it before committing: the `tai-unity:checker` agent in Claude Code, elsewhere a fresh subagent
+   following `../../agents/checker.md`, given the plugin folder.
+4. **Verify:** `unity recompile`, and the feature's tests if it has any.
+5. **Commit** per feature (`../../scripts/feature-changes.sh --add <Feature>`), and `[Bootstrap]` last
+   if anything outside the feature folders changed.
+6. **Report:** Done / Where / Try it by.

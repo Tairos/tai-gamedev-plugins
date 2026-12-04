@@ -1,0 +1,19 @@
+{
+  "name": "tai-unity",
+  "displayName": "TAI Unity",
+  "version": "1.0.0",
+  "description": "Build Unity games feature by feature: plans, a fresh builder and checker for each task, one commit per feature with Bootstrap last, overnight runs, and lessons that flow back into the rules.",
+  "author": {
+    "name": "Tairos"
+  },
+  "license": "MIT",
+  "keywords": ["unity", "gamedev", "workflow", "features"],
+  "userConfig": {
+    "rules_folder": {
+      "type": "directory",
+      "title": "Folder for new rules",
+      "description": "Your own copy of tai-gamedev-plugins, where /tai-unity:learn adds new rules. Leave it empty if you don't add rules to the plugin.",
+      "required": false
+    }
+  }
+}

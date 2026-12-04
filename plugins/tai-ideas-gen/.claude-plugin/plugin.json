@@ -1,0 +1,11 @@
+{
+  "name": "tai-ideas-gen",
+  "displayName": "TAI Ideas Gen",
+  "version": "1.0.0",
+  "description": "Generate game ideas and take them from a one-line spark to an MVP scope. Discover sparks, define playable concepts, develop Holistic Visions, and scope the first playable.",
+  "author": {
+    "name": "Tairos"
+  },
+  "license": "MIT",
+  "keywords": ["gamedev", "brainstorming", "ideation", "game-design", "mvp"]
+}

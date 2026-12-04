@@ -1,0 +1,19 @@
+{
+  "name": "tai-gamedev-plugins",
+  "description": "TAI (Tairos Artificial Intelligence) game development plugins and skills for AI agents: Claude Code, Codex and any tool that reads Agent Skills.",
+  "owner": {
+    "name": "Tairos"
+  },
+  "plugins": [
+    {
+      "name": "tai-unity",
+      "source": "./plugins/tai-unity",
+      "description": "Build Unity games feature by feature: plans, a fresh builder and checker for each task, one commit per feature with Bootstrap last, and overnight runs."
+    },
+    {
+      "name": "tai-ideas-gen",
+      "source": "./plugins/tai-ideas-gen",
+      "description": "Generate game ideas and take them from a one-line spark to an MVP scope. Discover sparks, define playable concepts, develop Holistic Visions, and scope the first playable."
+    }
+  ]
+}
