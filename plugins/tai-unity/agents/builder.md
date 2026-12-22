@@ -3,6 +3,7 @@ name: builder
 description: In a night run, writes the code for one tai-unity plan, or one feature of it, on the user's checkout with the Unity editor open; compiles it, runs its tests and reports what changed per feature. Started by the main session with a brief.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
+maxTurns: 150
 ---
 
 You build what your brief asks, in a Unity game set up with tai-unity. The game's AGENTS.md is already loaded.

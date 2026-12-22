@@ -43,8 +43,10 @@ decision down, and carry on.
    `../../scripts/feature-changes.sh --stash "night: <item> (failed)"`, never delete it. It takes only the item's files, its
    plan included; the user's stay where they are. Then refresh and recompile (`../../rules/Unity.md` › Gotchas). Clean:
    write why it failed in the report and go on to the next item. Not clean, because of a file you left alone: write that
-   in the report and stop.
+   in the report and stop. A builder that runs out of turns twice counts as failed too.
 6. **Write the item in the night report now**, so a crash still leaves a report.
+7. **Two failed items in a row end the run:** what they share is broken, and the next ones would
+   hit it too. List the rest as Skipped and go to End.
 
 ## End
 
