@@ -61,11 +61,13 @@ The AI also loads `tai-unity:rules` by itself whenever it writes or changes code
 1. `/tai-unity:plan double jump` writes `Docs/Plans/003-double-jump.md`: the goal, how it works, the features it
    touches, what can go wrong (overlaps, interruptions, running twice, low frame rate), the names, the tests, and your
    playtest checklist. You read it and say **go**.
-2. The **builder** starts fresh on your checkout, with the editor open. It writes the code in any order, makes prefabs and
+2. Before the first edit, the AI notes which files you had already changed: your notes, your art, a number you were tuning.
+   They stay out of its commits. If the task needs to change one of them, it asks you what to do with that file.
+3. The **builder** starts fresh on your checkout, with the editor open. It writes the code in any order, makes prefabs and
    config assets in the editor, compiles, and runs the feature's tests.
-3. The **checker** starts fresh and reviews the changes: soundness first (the Solid rules), then the architecture,
+4. The **checker** starts fresh and reviews the task's changes: soundness first (the Solid rules), then the architecture,
    names, docs and how the files split by feature. Findings go back to a builder, at most twice.
-4. The AI commits one feature at a time, used features first, and Bootstrap last:
+5. The AI commits one feature at a time, used features first, and Bootstrap last:
 
    ```
    [Input]     Expose the jump action for a second jump
@@ -74,8 +76,8 @@ The AI also loads `tai-unity:rules` by itself whenever it writes or changes code
    [Bootstrap] Wire double jump: HUD in the Game scene, installer list, MAP
    ```
 
-5. You get the report with a **Try this** list, including ways to try to break it. You play, then run
-   `/tai-unity:wrapup 003` and merge the branch into `main` yourself.
+6. You get the report with a **Try this** list, including ways to try to break it, and a **Plugin** line if something in
+   tai-unity itself got in the way. You play, then run `/tai-unity:wrapup 003` and merge the branch into `main` yourself.
 
 The plan sets **Risk: High** when the work has state, async waits, physics, spawning or scene changes. The builder and
 checker then run on a stronger model (Opus instead of Sonnet in Claude Code).
@@ -86,7 +88,7 @@ checker then run on a stronger model (Opus instead of Sonnet in Claude Code).
 For each item, one after another (there's one Unity editor): plan, build, check, one quick Play check that leaves the
 editor clean, then commit per feature with Bootstrap last. Questions it would have asked get the recommended answer and
 are listed under **Decided for you**. An item that still fails after two fix rounds is stashed, not deleted, and the
-night moves on. Everything lands on a `night/<date>` branch and in `Docs/Nights/<date>.md`, written as it goes.
+night moves on. The stash takes only that item's files: the ones you had unfinished stay in the folder. Everything lands on a `night/<date>` branch and in `Docs/Nights/<date>.md`, written as it goes.
 
 ## Bugs and lessons
 

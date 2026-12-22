@@ -21,21 +21,30 @@ decision down, and carry on.
 
 ## Each item, one at a time (there's one Unity editor)
 
-1. **Plan** it as `../plan/SKILL.md` does, into a plan file, and set Status `Plan approved`
+1. **Start** it, before its first edit: `../../scripts/feature-changes.sh --start "night YYYY-MM-DD <item>"`. It remembers
+   what was already changed (the user's files, and the night report), so that stays out of the item's commits and out of
+   its stash. For a half-built plan, use the name its build started with (`build NNN`).
+2. **Plan** it as `../plan/SKILL.md` does, into a plan file, and set Status `Plan approved`
    yourself. A question you'd have asked the user: pick the recommended option and list it under "Decided for you" in
-   the plan and in the night report. A Small item is still planned, in a few lines.
-2. **Build** it as `../build/SKILL.md` steps 2 to 6 describe, with `Play check: yes` and
+   the plan and in the night report. A Small item is still planned, in a few lines. An item that already has an
+   approved or half-built plan goes straight to Build.
+3. **Build** it as `../build/SKILL.md` steps 2 to 6 describe, with `Play check: yes` and
    `Night run: yes` in the builder's brief. The builder compiles, runs the tests, does one Play session (errors only and
    the plan's AI checks) and leaves the editor clean (`../../rules/Unity.md`).
-3. **Commit** per feature, Bootstrap last, so each item is complete and can be reverted on its own.
-4. **If it still fails** after two fix rounds, or it breaks the compile: put its uncommitted work aside with
-   `git stash push --include-untracked -m "night: <item> (failed)"`, never delete it. Write why in the report and move
-   on to the next item.
-5. **Write the item in the night report now**, so a crash still leaves a report.
+4. **Commit** per feature, Bootstrap last, so each item is complete and can be reverted on its own. The script never
+   stages a file that was changed before the item and again since: name it in the report. (The night report itself shows
+   up there too: leave it for the end.)
+5. **If it still fails** after two fix rounds, or it breaks the compile: put its uncommitted work aside with
+   `../../scripts/feature-changes.sh --stash "night: <item> (failed)"`, never delete it. It takes only the item's files, its
+   plan included; the user's stay where they are. Then refresh and recompile (`../../rules/Unity.md` › Gotchas). Clean:
+   write why it failed in the report and go on to the next item. Not clean, because of a file you left alone: write that
+   in the report and stop.
+6. **Write the item in the night report now**, so a crash still leaves a report.
 
 ## End
 
-1. Commit the night report as `[Bootstrap] Night report YYYY-MM-DD`. Don't merge, don't push.
+1. Commit the night report, by name (`git add Docs/Nights/YYYY-MM-DD.md`), as `[Bootstrap] Night report YYYY-MM-DD`. Don't
+   merge, don't push.
 2. Your final message is the report's summary: what's built, what's skipped, what to try first.
 
 ## Night report format

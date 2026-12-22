@@ -20,11 +20,12 @@ _Paths below are relative to this skill's folder: turn them into full paths befo
 
    Bigger than Small (a new file, prefab, config, feature or link between features)? Propose `/tai-unity:plan` instead.
 2. **On "go":** branch `quick/short-name` from `main`, or stay on the plan branch if the change belongs to a plan in
-   progress. Make the change yourself, following the rules it touches (`../../rules/`). If a number
-   changes, update the "Tweak it" table in the feature's README; if a name or method changes, update the README too.
+   progress. Before the first edit, run `../../scripts/feature-changes.sh --start "quick short-name"`, so what the user had
+   already changed stays out of the commits (the same name again when you carry on). Make the change yourself, following
+   the rules it touches (`../../rules/`). If a number changes, update the "Tweak it" table in the feature's README; if a name or method changes, update the README too.
 3. **If it touches async code, state, spawning or lifetimes**, run the checker on it before committing: the `tai-unity:checker` agent in Claude Code, elsewhere a fresh subagent
    following `../../agents/checker.md`, given the plugin folder.
 4. **Verify:** `unity recompile`, and the feature's tests if it has any.
-5. **Commit** per feature (`../../scripts/feature-changes.sh --add <Feature>`), and `[Bootstrap]` last
-   if anything outside the feature folders changed.
+5. **Commit** per feature (`../../scripts/feature-changes.sh --add <Feature>`), and `[Bootstrap]` last if the task changed
+   anything in that group. If the script names a file that was changed before the task and again since, ask the user.
 6. **Report:** Done / Where / Try it by.

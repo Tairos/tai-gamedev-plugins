@@ -31,5 +31,6 @@ path is read in place).
 4. **Bump the patch version** in `plugins/tai-unity/.claude-plugin/plugin.json`, run
    `claude plugin validate plugins/tai-unity` in that repo if the Claude Code CLI is installed, and commit there:
    `[tai-unity] Learn: <the rule in a few words>`.
-5. **In the game,** mark the BUGS.md entry `Rule: tai-unity <version>`, in a `[Bootstrap]` commit.
+5. **In the game,** mark the BUGS.md entry `Rule: tai-unity <version>`, in a `[Bootstrap]` commit with only that file, added
+   by name.
 6. **Report** the rule, the file it went into and the new version. Pushing the plugin repo is the user's call.

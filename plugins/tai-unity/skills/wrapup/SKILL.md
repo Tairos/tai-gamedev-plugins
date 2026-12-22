@@ -6,7 +6,8 @@ argument-hint: "<plan number>"
 disable-model-invocation: true
 ---
 
-Wrap up plan $ARGUMENTS on its branch, after the user has played it.
+Wrap up plan $ARGUMENTS on its branch, after the user has played it. Before the first edit, run
+`../../scripts/feature-changes.sh --start "wrapup NNN"`, so what the user had already changed stays out of the commits.
 
 _Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
 
@@ -16,5 +17,8 @@ _Paths below are relative to this skill's folder: turn them into full paths befo
 3. **The commits:** `git log --stat main..HEAD`. Each commit touches one feature, and the `[Bootstrap]` commits come
    after the feature commits of their change. Report any that don't; don't rewrite history unless the user asks.
 4. **The plan:** "Where you'll find it" matches what was built, Test results are filled, Status `Done`.
-5. **Commit the doc fixes:** each README in its `[<Feature>]` commit, the rest in a `[Bootstrap]` commit last.
+5. **Commit the doc fixes** with `../../scripts/feature-changes.sh --add <Group>`: each README in its `[<Feature>]`
+   commit, the rest in a `[Bootstrap]` commit last. If the plan file already had test results in it before `--start`, the
+   script leaves it out: add it by name (`git add Docs/Plans/NNN-short-name.md`). Ask the user about any other file it
+   names as changed before the task and again since.
 6. **Report** what changed, and tell the user the branch is ready to merge into `main`. The user merges.

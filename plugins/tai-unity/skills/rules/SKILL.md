@@ -20,8 +20,9 @@ The tai-unity rules. Read only the files your task needs, once per task:
 
 - Templates: the game's code templates (`Docs/STACK.md` › Code templates); READMEs and plans in
   `../../templates/feature/`, `templates/bootstrap/`, `templates/Plan.md`.
-- `../../scripts/feature-changes.sh` lists the changed files grouped by feature; with
-  `--add <Feature>` it stages exactly that group.
+- `../../scripts/feature-changes.sh` keeps the user's unfinished files out of your commits. Run it with `--start <task>`
+  before your first edit (the same name again when you carry on). After that it lists the task's files grouped by feature,
+  `--add <Feature>` stages exactly that group, and `--stash <title>` puts only the task's files aside.
 - `../../scripts/find-name.sh <word>` says whether a name is already taken in any feature's Names table.
 
 Anything bigger than a few lines inside one feature gets a plan first (`/tai-unity:plan`), unless the user says

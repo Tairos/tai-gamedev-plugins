@@ -13,14 +13,31 @@ No branch or pull request per feature: the commits carry the split.
 
 ## Commits: one per feature, Bootstrap last
 
+`feature-changes.sh` (this plugin's `scripts/`) tells the task's files from the ones the user had already changed, and
+those never go into a task's commit or stash. Before the first edit, run `feature-changes.sh --start <task>` (`build 003`,
+`quick jump-height`): it remembers every file that's already changed. The same name again keeps the first list, so use it
+when you carry on after an interruption, and a new name for new work.
+
 Build in any order. When a change is done, checked and compiling, commit it by feature:
 
-1. See the groups: `feature-changes.sh` (this plugin's `scripts/`) lists the changed files by feature.
+1. See the groups: `feature-changes.sh` lists the task's files by feature, and what it leaves alone.
 2. One commit per feature: `feature-changes.sh --add <Feature>` stages exactly that feature's files, then `git commit`.
 3. Order: a feature that others use goes first (Input before Player), so the history reads in order and most commits
    compile on their own.
-4. Last, one `[Bootstrap]` commit with everything outside the feature folders: Bootstrap, scenes, project settings,
-   packages, and the shared docs (MAP, GAME, BUGS, the plan file, the night report).
+4. Last, one `[Bootstrap]` commit (`feature-changes.sh --add Bootstrap`). That group is a fixed list: `Bootstrap/`,
+   `Scenes/`, the rest of `Assets/`, `ProjectSettings/`, `Packages/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `.gitignore`,
+   and in `Docs/` only MAP, GAME, STACK, BUGS, `Plans/`, `Nights/` and `Templates/`.
+
+What the script leaves alone:
+
+| It says | What to do |
+|---|---|
+| Already changed before the task | Nothing. It's the user's unfinished work: it's only counted |
+| Changed before the task, and changed again since | Ask the user what to do with it, or write it in the night report. The plan file and the night report also land here: add those by name |
+| Not in a feature or in Bootstrap | Add it by name only if the task made it |
+
+To put a failed task aside: `feature-changes.sh --stash <title>` takes only the task's files. Never `git stash` by hand, and
+never `git add -A`, `git add .` or `git commit -a`: they take the user's files too.
 
 The message talks only about that feature:
 
@@ -44,4 +61,5 @@ The message talks only about that feature:
 - Commit to `main`, push to `main`, force-push, rebase, or delete a branch. (`.claude/settings.json` blocks the worst.)
 - Merge. The user merges after playing.
 - Rewrite history that's already pushed.
+- Drop a stash.
 - Commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `obj/` or build output.
