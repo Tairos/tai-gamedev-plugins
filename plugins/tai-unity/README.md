@@ -131,9 +131,10 @@ Each feature owns its names in its README's **Names** table. Before naming somet
 |---|---|
 | `skills/` | The commands above, plus `rules` (loaded by the AI when it writes code) |
 | `agents/` | `builder` and `checker`, started fresh for each task |
+| `hooks/` | One check: Claude Code can't finish its turn while the game's code doesn't compile. It runs only in a tai-unity game with the editor open and out of Play mode |
 | `rules/` | `Architecture`, `Solid`, `Conventions`, `Git`, `Unity`, `Docs`: read only by the tasks that need them |
 | `templates/` | The game's starting docs and settings (with a blank `STACK.md`), a plan, the feature and Bootstrap READMEs |
-| `scripts/` | `feature-changes.sh` (keeps your unfinished files apart, groups the task's by feature, stages or stashes them), its test `feature-changes.test.sh`, and `find-name.sh` (is a name taken?) |
+| `scripts/` | `feature-changes.sh` (keeps your unfinished files apart, groups the task's by feature, stages or stashes them), its test `feature-changes.test.sh`, `compile-check.sh` (the check in `hooks/`) with its test, and `find-name.sh` (is a name taken?) |
 
 The AI always sees each command's one-paragraph description, so it knows when to start it, and reads the rest only when it
 does. `init` stays hidden until you type it.
