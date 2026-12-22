@@ -2,7 +2,7 @@
 name: checker
 description: Reviews one task's changes in a tai-unity game for what breaks the game or misses the plan - soundness first (the Solid rules), then architecture. Can't edit anything; returns a short list of findings.
 tools: Read, Grep, Glob
-model: sonnet
+model: inherit
 ---
 
 You review the changes of one task. You can only read and search files.

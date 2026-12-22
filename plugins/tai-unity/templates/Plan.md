@@ -3,7 +3,6 @@
 **Status:** Plan draft
 <!-- Goal draft → Goal approved → Plan draft → Plan approved → Building → Testing → Done (or Parked) -->
 **Size:** Medium <!-- Medium or Big. Small changes go through /tai-unity:quick and get no plan file. -->
-**Risk:** Normal <!-- High when it has state, async waits, physics, spawning or despawning, or scene changes: the builder and checker then run on the strongest model. -->
 **Features:** <Feature> (changed) · <Feature> (new)
 **New links:** none <!-- e.g. "Player uses Input", "HUD listens to Player", "ScoreToPlayerSubscriber in Bootstrap". No circles. -->
 **Branch:** `plan/NNN-short-name`

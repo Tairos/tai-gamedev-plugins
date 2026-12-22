@@ -82,9 +82,6 @@ The AI also loads `tai-unity:rules` by itself whenever it writes or changes code
 6. You get the report with a **Try this** list, including ways to try to break it, and a **Plugin** line if something in
    tai-unity itself got in the way. You play, then run `/tai-unity:wrapup 003` and merge the branch into `main` yourself.
 
-The plan sets **Risk: High** when the work has state, async waits, physics, spawning or scene changes. The builder and
-checker then run on a stronger model (Opus instead of Sonnet in Claude Code).
-
 ## A night
 
 `/tai-unity:night` with your list, before you go to sleep. Start the session in a mode that doesn't stop for approvals (auto mode in Claude Code) so nothing waits for a click.

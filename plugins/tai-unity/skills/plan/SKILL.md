@@ -40,7 +40,6 @@ Open that plan and carry on from its Status and Next.
    - **What can go wrong:** for each part with state, timing or objects that come and go, say what the code does if it
      overlaps with itself or another action, is interrupted, runs twice, its object is destroyed halfway, the frame rate
      is low, or the player Retries in the middle.
-   - **Risk:** High when it has state, async waits, physics, spawning or despawning, or scene changes. Otherwise Normal.
    - **Names:** each new name, checked free with `../../scripts/find-name.sh <word>`.
    - **Tests:** the rules worth an EditMode test.
    - **Playtest checklist:** the scene to open, the happy path, and "try to break it" lines that come from "What can go
