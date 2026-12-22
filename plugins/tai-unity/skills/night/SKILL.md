@@ -29,9 +29,13 @@ decision down, and carry on.
    yourself. A question you'd have asked the user: pick the recommended option and list it under "Decided for you" in
    the plan and in the night report. A Small item is still planned, in a few lines. An item that already has an
    approved or half-built plan goes straight to Build.
-3. **Build** it as `../build/SKILL.md` steps 2 to 6 describe, with `Play check: yes` and
-   `Night run: yes` in the builder's brief. The builder compiles, runs the tests, does one Play session (errors only and
-   the plan's AI checks) and leaves the editor clean (`../../rules/Unity.md`).
+3. **Build** it with a fresh builder, so every item starts clean from its plan file: the
+   `tai-unity:builder` agent in Claude Code, elsewhere a new subagent told to follow
+   `../../agents/builder.md`. Its brief: the tai-unity plugin folder (the absolute path), the
+   plan file path and what to build (the whole plan, or one feature at a time for a Big plan),
+   the game folder and the features involved, `Play check: yes` and `Night run: yes`. Then
+   follow `../build/SKILL.md` steps 3 to 6, but send the findings to that same builder instead
+   of fixing them yourself.
 4. **Commit** per feature, Bootstrap last, so each item is complete and can be reverted on its own. The script never
    stages a file that was changed before the item and again since: name it in the report. (The night report itself shows
    up there too: leave it for the end.)
