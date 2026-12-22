@@ -125,5 +125,5 @@ touches. Changing a library is a plan of its own.
 
 - Write EditMode tests for a service's rules whenever they decide something: counts, scores, ranges, timers, state
   changes. Don't test feel, visuals or wiring.
-- Run them with `unity test --mode EditMode --filter <GameName>.<Feature>`.
+- Run them with `unity command test run --mode editor --filter <GameName>.<Feature>`.
 - A bug in a rule gets a failing test first, then the fix.

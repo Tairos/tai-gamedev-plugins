@@ -11,8 +11,9 @@ Test: $ARGUMENTS. Work on the plan's branch, in the user's checkout.
 _Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
 
 1. **Compile and test.** `unity command eval 'UnityEditor.AssetDatabase.Refresh()'`, then `unity recompile`, then the
-   tests of the plan's features (`unity test --mode EditMode --filter <GameName>.<Feature>`). Fix failures in a
-   `[<Feature>]` commit.
+   tests of the plan's features (`unity command test run --mode editor --filter <GameName>.<Feature>`). To fix a
+   failure, run `../../scripts/feature-changes.sh --start "test NNN"` before the first edit, and commit it as
+   `[<Feature>]` with `--add <Feature>`.
 2. **Without `play`: hand over.** Report the plan's playtest checklist and the scene to open. The user plays and replies.
    Each problem they find becomes a `/tai-unity:quick` or `/tai-unity:bug`, or a change to the plan. Write the results
    in the plan's Test results.

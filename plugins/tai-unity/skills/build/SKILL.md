@@ -32,8 +32,8 @@ that role's file says to read. Keep your own context small: read their reports, 
    path and its Risk.
 4. **Fix.** Findings go to a new builder with the same brief, plus the findings and "fix only these". Then check again.
    At most two rounds; anything still open goes in the report under Needs your input.
-5. **Verify it yourself:** `unity recompile`, and the features' tests
-   (`unity test --mode EditMode --filter <GameName>.<Feature>`). Both must pass.
+5. **Verify it yourself:** `unity recompile`, and once it's clean, the features' tests
+   (`unity command test run --mode editor --filter <GameName>.<Feature>`). Both must pass.
 6. **Commit by feature** (`../../rules/Git.md`):
    - `../../scripts/feature-changes.sh` shows the task's files by group, and what it leaves alone. A file that was changed
      before the task and again since is never staged for you: ask the user, or in a night run write it in the report.

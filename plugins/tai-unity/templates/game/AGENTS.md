@@ -15,7 +15,8 @@ live.
 3. **Solid before clever.** Code survives overlaps, interruptions, running twice and low frame rates. When unsure,
    choose the boring, robust way.
 4. **Plan first** for anything beyond a few lines in one feature, and wait for "go", except in a night run.
-5. **Never leave the project not compiling.** `unity recompile` after C# changes; zero errors and warnings.
+5. **Never leave the project not compiling.** `unity recompile` after C# changes; zero errors and warnings. Then the
+   feature's tests: `unity command test run --mode editor --filter <GameName>.<Feature>`.
 6. **Keep the docs true in the same change:** the feature's README, including its Names table, and MAP.md for new
    features, links and scenes.
 7. **One name per concept**, the name of its type in code. Check a new name is free before using it.

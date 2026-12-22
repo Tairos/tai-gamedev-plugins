@@ -11,7 +11,7 @@ A bug the user saw: $ARGUMENTS
 _Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
 
 1. **Investigate before asking.** Read `Docs/BUGS.md` (has this happened before?), the READMEs of the features involved,
-   then the code. Read the Console's errors (`unity command get_console_logs --severity error --limit 30`). If you still
+   then the code. Read the Console's errors (`unity command console get --level error --tail 30`). If you still
    can't see it, ask the one question that would tell you, usually what they did just before.
 2. **Find the root cause, not the symptom.** What choice in the code let this happen? Name the Solid rule it breaks, if
    any (`../../rules/Solid.md`). Look for the same mistake elsewhere in the game and list where.
