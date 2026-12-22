@@ -4,6 +4,7 @@
 #                                        task name again keeps the first list, so a task that stopped halfway can go on
 #   feature-changes.sh                   show the task's files by group, and what's left alone
 #   feature-changes.sh --add <Group>     stage exactly that group's files (a feature's name, or Bootstrap)
+#   feature-changes.sh --diff            write the task's changes to one file for the checker, and print its path
 #   feature-changes.sh --stash <title>   put the task's uncommitted files in a stash; the user's stay where they are
 #   --game Assets/<GameName>             the game folder (default: the "Game folder:" line in AGENTS.md)
 # A feature is a folder directly under the game folder. Bootstrap is a fixed list: Bootstrap/, Scenes/, the rest of
@@ -13,7 +14,7 @@
 set -euo pipefail
 export LC_ALL=C # Why: compare names byte by byte, whatever the accents and the machine's language.
 
-usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; }
 
 game=""
 mode="list"
@@ -25,6 +26,7 @@ while [ $# -gt 0 ]; do
       arg="${2:-}"
       [ -n "$arg" ] || { usage >&2; exit 2; }
       shift 2 ;;
+    --diff) mode="diff"; shift ;;
     --game) game="${2:-}"; shift 2 || { usage >&2; exit 2; } ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
@@ -225,6 +227,37 @@ case "$mode" in
     fi
     echo "Staged for $arg, task '$task': $(($(git diff --cached --name-only --no-renames -z | tr '\0' '\n' | wc -l))) file(s)."
     say_left_alone ;;
+
+  diff)
+    # Code and docs in full, new files included. Scenes, prefabs, art and .meta files by name only.
+    awk -F'\t' '$1 !~ /^\?/ { print $2 "\t" $3 }' "$work/lines" > "$work/mine"
+    git ls-files -z --cached | tr '\0' '\n' | sort -u > "$work/tracked"
+    : > "$work/old"; : > "$work/fresh"; : > "$work/named"
+    while IFS=$'\t' read -r what path; do
+      case "$path" in
+        *.cs|*.asmdef|*.asmref|*.md|*.txt|*.json|*.shader|*.hlsl|*.cginc|*.compute|*.uxml|*.uss|*.tss)
+          if [ "$what" = "new" ]; then printf '%s\n' "$path" >> "$work/fresh"; else printf '%s\n' "$path" >> "$work/old"; fi ;;
+        *) echo "Also changed, not shown: $path ($what)" >> "$work/named" ;;
+      esac
+    done < "$work/mine"
+    # A new file that git already knows (staged, or renamed with "git mv") is compared together with the old ones, so a
+    # rename shows only what changed in it.
+    sort -u "$work/fresh" | comm -12 - "$work/tracked" >> "$work/old"
+    mkdir -p "$lists"
+    {
+      [ -n "$task" ] || echo "No --start for this task: this can include files the user had already changed."
+      awk -F'\t' '$1 == "?both" { print "The user had already changed this one too, open the file itself, not shown: " $3 " (" $2 ")" }' "$work/lines"
+      cat "$work/named"
+      if [ -s "$work/old" ]; then
+        tr '\n' '\0' < "$work/old" |
+          xargs -0 git -c core.quotepath=false --literal-pathspecs diff --no-color --no-ext-diff --no-textconv -M HEAD --
+      fi
+      sort -u "$work/fresh" | comm -23 - "$work/tracked" | while IFS= read -r path; do
+        # git diff ends with 1 when the files differ, and here they always do.
+        git -c core.quotepath=false diff --no-color --no-ext-diff --no-textconv --no-index -- /dev/null "$path" || [ $? -eq 1 ]
+      done
+    } > "$lists/review.diff"
+    echo "$lists/review.diff" ;;
 
   stash)
     awk -F'\t' '$1 !~ /^\?/ { print $3 }' "$work/lines" > "$work/mine"

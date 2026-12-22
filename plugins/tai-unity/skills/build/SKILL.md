@@ -24,8 +24,9 @@ before you commit.
    out of the commits. Use the same name when you carry on. Now set the plan's Status to `Building`.
 2. **Build it yourself** from the plan file, following "Read" and "Build" in
    `../../agents/builder.md`. Skip its Play check, and commit in step 6.
-3. **Check.** When the builder reports, start the checker on the task's uncommitted changes, with the plugin folder, the plan
-   path and its Risk.
+3. **Check.** `../../scripts/feature-changes.sh --diff` puts the task's changes in one file and
+   prints its path. Start the checker with the plugin folder, the plan path and that path. If
+   its reply is marked partial, it ran out of turns: resume it once.
 4. **Fix** the findings yourself, run `--diff` again and ask the same checker whether each one
    is fixed. At most two rounds; anything still open goes in the report under Needs your input.
 5. **Verify it yourself:** `unity recompile`, and once it's clean, the features' tests

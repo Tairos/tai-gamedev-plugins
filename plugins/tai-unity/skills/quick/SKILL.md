@@ -23,7 +23,8 @@ _Paths below are relative to this skill's folder: turn them into full paths befo
    already changed stays out of the commits (the same name again when you carry on). Make the change yourself, following
    the rules it touches (`../../rules/`). If a number changes, update the "Tweak it" table in the feature's README; if a name or method changes, update the README too.
 3. **If it touches async code, state, spawning or lifetimes**, run the checker on it before committing: the `tai-unity:checker` agent in Claude Code, elsewhere a fresh subagent
-   following `../../agents/checker.md`, given the plugin folder.
+   following `../../agents/checker.md`, given the plugin folder and the file that
+   `../../scripts/feature-changes.sh --diff` writes.
 4. **Verify:** `unity recompile`, and once it's clean, the feature's tests if it has any (`../../rules/Unity.md`).
 5. **Commit** per feature (`../../scripts/feature-changes.sh --add <Feature>`), and `[Bootstrap]` last if the task changed
    anything in that group. If the script names a file that was changed before the task and again since, ask the user.

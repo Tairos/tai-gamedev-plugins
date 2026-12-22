@@ -187,6 +187,28 @@ case_meta() { # Unity writes .meta files late, when it next looks at the folder
   check "a late folder .meta too" no "$(says Ideas "$(run)")"
 }
 
+case_diff() { # the file the checker reads
+  user_work
+  echo 'class Kept {}' > $G/Room/Kept.cs; for i in 1 2 3 4 5 6 7 8 9; do echo "line $i" >> $G/Room/Kept.cs; done
+  git add $G/Room/Kept.cs; git commit -qm more
+  echo tuned > "$G/Player/Tuned.cs"
+  quiet --start T
+  echo a2 > $G/Player/A.cs
+  echo 'class New {}' > "$G/Room/New Café.cs"
+  rm $G/Room/Old.cs
+  git mv $G/Room/Kept.cs $G/Room/Renamed.cs; echo last >> $G/Room/Renamed.cs
+  echo yaml > $G/Player/Player.prefab
+  echo again >> $G/Player/Tuned.cs
+  before=$(changed; git diff --cached | git hash-object --stdin)
+  path=$(run --diff); d=$(cat "$path")
+  check "diff: one file, inside the git folder" yes "$(says "/.git/" "$path")"
+  check "diff: changed, new and deleted code is in it" "yes yes yes" "$(says '+a2' "$d") $(says '+class New {}' "$d") $(says '-old' "$d")"
+  check "diff: a renamed file shows only what changed" "yes yes no" "$(says "rename to $G/Room/Renamed.cs" "$d") $(says '+last' "$d") $(says '+line 3' "$d")"
+  check "diff: a prefab is only named" "yes no" "$(says "not shown: $G/Player/Player.prefab" "$d") $(says '+yaml' "$d")"
+  check "diff: the user's files aren't in it, one both changed is only named" "no no yes no" "$(says TODO.md "$d") $(says 'Player Config' "$d") $(says "the file itself, not shown: $G/Player/Tuned.cs" "$d") $(says '+tuned' "$d")"
+  check "diff: it changes nothing" "$before" "$(changed; git diff --cached | git hash-object --stdin)"
+}
+
 case_already_staged() {
   user_work
   git add Docs/TODO.md

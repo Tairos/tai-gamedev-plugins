@@ -54,7 +54,7 @@ The message talks only about that feature:
 - A feature's README changes go in that feature's commit.
 - A change that spans two features (renaming an event both use) becomes two commits. The first may not compile alone;
   the branch compiles after the last.
-- Never mix two features in one commit. The checker flags files that don't fit a group.
+- Never mix two features in one commit.
 
 ## Never, unless the user asks
 
