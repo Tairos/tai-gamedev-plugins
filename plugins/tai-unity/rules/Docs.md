@@ -12,7 +12,7 @@ first, then the READMEs of the features involved, then only the code you need.
 | `Docs/BUGS.md` | One entry per bug: what was seen, cause, fix, rule | 4 lines per bug | By `/tai-unity:bug` |
 | `Docs/Plans/NNN-*.md` | One Medium or Big task, from goal to test results | ~60 lines for Medium | By plan, build, test, wrapup |
 | `Docs/Nights/YYYY-MM-DD.md` | One night run's report | — | By `/tai-unity:night`, as it goes |
-| `<Feature>/README.md` | What it does, files, Tweak it (with values), connections, Names, Decisions | 120 lines | By the builder, in the same change as the code |
+| `<Feature>/README.md` | What it does, files, Tweak it (with values), connections, Names, Decisions | 120 lines | In the same change as the code, by whoever writes it |
 
 - **No history in docs.** Git has it. A decision is one "why" line in the feature's Decisions; progress lives in plan
   files; MAP and READMEs describe how things are now.

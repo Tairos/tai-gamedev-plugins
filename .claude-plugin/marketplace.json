@@ -8,7 +8,7 @@
     {
       "name": "tai-unity",
       "source": "./plugins/tai-unity",
-      "description": "Build Unity games feature by feature: plans, a fresh builder and checker for each task, one commit per feature with Bootstrap last, and overnight runs."
+      "description": "Build Unity games feature by feature: plans, a fresh checker that reviews each task for bugs and plan gaps, one commit per feature with Bootstrap last, and overnight runs."
     },
     {
       "name": "tai-ideas-gen",

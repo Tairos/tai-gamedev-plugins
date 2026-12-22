@@ -35,7 +35,7 @@ to sleep, finish it" is a night run. Load the skill that fits and follow it.
 | Say | What happens |
 |---|---|
 | `/tai-unity:plan <idea>` | A plan in `Docs/Plans/`, then wait for "go". No arguments: the open plans |
-| `/tai-unity:build <plan>` | Fresh builder, fresh checker, then one commit per feature, Bootstrap last |
+| `/tai-unity:build <plan>` | The AI writes the code, a fresh checker reviews it for bugs and plan gaps, then one commit per feature, Bootstrap last |
 | `/tai-unity:night <list>` | The whole list, one item after another, without waiting; a report in `Docs/Nights/` |
 | `/tai-unity:test <plan> [play]` | Compile and tests, then the playtest checklist. `play`: the AI plays once |
 | `/tai-unity:quick <change>` | A small change on its own branch |

@@ -7,8 +7,8 @@ its `Docs/STACK.md` › Code templates.
 |---|---|---|
 | `game/` | `/tai-unity:init` | The game's starting docs and settings: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `Docs/` with `STACK.md` |
 | `Plan.md` | `/tai-unity:plan` | A plan file |
-| `feature/README.md` | The builder | A new feature's README |
-| `bootstrap/README.md` | The builder, the first time a feature needs wiring | Bootstrap's README |
+| `feature/README.md` | `/tai-unity:build`, and the builder in a night run | A new feature's README |
+| `bootstrap/README.md` | The same, the first time a feature needs wiring | Bootstrap's README |
 
 ## A new feature
 

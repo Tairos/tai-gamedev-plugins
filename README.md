@@ -10,7 +10,7 @@ The skills follow the open [Agent Skills](https://agentskills.io) standard, so t
 | Plugin | What it does | Works in |
 |---|---|---|
 | [`tai-ideas-gen`](plugins/tai-ideas-gen) | Brainstorms game ideas from a one-line spark, branches them freely, and keeps them on an offline HTML idea map. Define, Develop, and Deliver take a selected idea through to an MVP scope | Claude Code, Codex and other Agent Skills tools |
-| [`tai-unity`](plugins/tai-unity) | Builds Unity games feature by feature: a plan you approve, a fresh builder and checker for each task, one commit per feature, overnight runs | Claude Code, Codex and other coding agents |
+| [`tai-unity`](plugins/tai-unity) | Builds Unity games feature by feature: a plan you approve, a fresh checker that reviews each task for bugs and plan gaps, one commit per feature, overnight runs | Claude Code, Codex and other coding agents |
 
 ## Quick start
 
@@ -77,7 +77,8 @@ A typical feature:
 
 1. `/tai-unity:plan double jump` writes a short plan, including what could go wrong and a playtest checklist. You say
    **go**.
-2. A fresh builder writes the code, makes the prefabs in the editor and runs the tests. A fresh checker reviews it.
+2. The AI writes the code, makes the prefabs in the editor and runs the tests. A fresh checker reviews it for bugs and plan
+   gaps.
 3. It commits one feature at a time, then hands you a **Try this** list to play.
 
 It needs **Unity** with the Unity CLI connected to your open editor (`unity status` should show it), and **git**. Each

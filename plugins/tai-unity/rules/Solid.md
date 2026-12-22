@@ -1,7 +1,7 @@
 # Solid by default
 
-The choices that keep a feature working when things overlap, get interrupted or happen twice. The builder follows them
-and the checker checks them first. Each rule comes from a real bug; new ones arrive through `/tai-unity:learn`.
+The choices that keep a feature working when things overlap, get interrupted or happen twice. Whoever writes the code
+follows them, and the checker checks them first. Each rule comes from a real bug; new ones arrive through `/tai-unity:learn`.
 
 When two approaches both work, choose the one with fewer moving parts, and say why in a one-line comment.
 

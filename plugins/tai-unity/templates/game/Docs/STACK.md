@@ -59,4 +59,4 @@ framework, asset or scene loading, localization, analytics, a gameplay framework
 ## Code templates
 
 <!-- Where this game's code templates are, for example `Docs/Templates/` with feature/ and bootstrap/ and a README on how
-to use them. Write "none" when there are none: the builder then writes each file from the patterns in the rules. -->
+to use them. Write "none" when there are none: the AI then writes each file from the patterns in the rules. -->

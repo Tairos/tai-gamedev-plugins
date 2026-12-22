@@ -1,8 +1,8 @@
 # tai-unity
 
 Build Unity prototypes with an AI agent, feature by feature, while you stay in control. You decide what to build and you play
-it. The AI plans, builds and checks the work. It reads only what each task needs, starts a fresh builder and checker
-for every task, and commits one feature at a time.
+it. The AI plans the work, writes the code, has a fresh checker review it for bugs and plan gaps, and commits one feature at
+a time. It reads only what each task needs.
 
 Works in Claude Code, Codex and other agents that read [Agent Skills](https://agentskills.io). It needs the Unity editor
 and git on your computer.
@@ -11,8 +11,8 @@ and git on your computer.
 
 Everything is organized around **features**: Player, Enemies, Score, Input, Menu. A feature is one responsibility and
 one folder, and it owns its files, its numbers, its names and its README. Plans list the features they touch, the
-builder writes each file into its feature's folder, the checker flags anything in the wrong place, and every commit holds
-one feature. Features use each other one way only, and **Bootstrap** wires them together without holding any game rules.
+AI writes each file into its feature's folder, a fresh checker reviews the code for bugs and plan gaps, and every commit
+holds one feature. Features use each other one way only, and **Bootstrap** wires them together without holding any game rules.
 
 ## Set up a game
 
@@ -48,7 +48,7 @@ Commands are written in Claude Code's form. In Codex, type `$tai-unity:plan` ins
 |---|---|
 | `/tai-unity:init` | Reviews the project's libraries and code, then sets up the game's docs, stack and settings. No code |
 | `/tai-unity:plan <idea>` | Writes a plan split by feature, then waits for "go". With nothing after it, lists the open plans |
-| `/tai-unity:build <plan>` | Builds an approved plan: builder → checker → fixes → one commit per feature, Bootstrap last |
+| `/tai-unity:build <plan>` | Builds an approved plan: the AI writes the code → a fresh checker reviews it for bugs and plan gaps → fixes → one commit per feature, Bootstrap last |
 | `/tai-unity:night <list>` | Builds a whole list while you sleep, without waiting, and leaves a morning report |
 | `/tai-unity:test <plan> [play]` | Compiles, runs the tests, gives you the playtest checklist. `play`: the AI plays once |
 | `/tai-unity:quick <change>` | A small change on its own branch, same commit rule |
@@ -66,10 +66,10 @@ The AI also loads `tai-unity:rules` by itself whenever it writes or changes code
    playtest checklist. You read it and say **go**.
 2. Before the first edit, the AI notes which files you had already changed: your notes, your art, a number you were tuning.
    They stay out of its commits. If the task needs to change one of them, it asks you what to do with that file.
-3. The **builder** starts fresh on your checkout, with the editor open. It writes the code in any order, makes prefabs and
-   config assets in the editor, compiles, and runs the feature's tests.
-4. The **checker** starts fresh and reviews the task's changes: soundness first (the Solid rules), then the architecture,
-   names, docs and how the files split by feature. Findings go back to a builder, at most twice.
+3. The AI writes the code itself, on your checkout, with the editor open. It makes prefabs and config assets in the editor,
+   compiles, and runs the feature's tests.
+4. The **checker** starts fresh and reviews the task's changes for bugs and plan gaps: soundness first (the Solid rules),
+   then the architecture. It can only read. The AI fixes what it finds and asks it again, at most twice.
 5. The AI commits one feature at a time, used features first, and Bootstrap last:
 
    ```
@@ -85,10 +85,12 @@ The AI also loads `tai-unity:rules` by itself whenever it writes or changes code
 ## A night
 
 `/tai-unity:night` with your list, before you go to sleep. Start the session in a mode that doesn't stop for approvals (auto mode in Claude Code) so nothing waits for a click.
-For each item, one after another (there's one Unity editor): plan, build, check, one quick Play check that leaves the
-editor clean, then commit per feature with Bootstrap last. Questions it would have asked get the recommended answer and
+For each item, one after another (there's one Unity editor): the AI plans it, a fresh **builder** writes the code from the
+plan and does one quick Play check that leaves the editor clean, a fresh checker reviews it, and the AI commits per feature
+with Bootstrap last. The builder is only for night runs, so every item starts clean. Questions it would have asked get the recommended answer and
 are listed under **Decided for you**. An item that still fails after two fix rounds is stashed, not deleted, and the
-night moves on. The stash takes only that item's files: the ones you had unfinished stay in the folder. Everything lands on a `night/<date>` branch and in `Docs/Nights/<date>.md`, written as it goes.
+night moves on. The stash takes only that item's files: the ones you had unfinished stay in the folder.
+Two failed items in a row end the night. Everything lands on a `night/<date>` branch and in `Docs/Nights/<date>.md`, written as it goes.
 
 ## Bugs and lessons
 
@@ -130,7 +132,7 @@ Each feature owns its names in its README's **Names** table. Before naming somet
 | Folder | What's inside |
 |---|---|
 | `skills/` | The commands above, plus `rules` (loaded by the AI when it writes code) |
-| `agents/` | `builder` and `checker`, started fresh for each task |
+| `agents/` | `checker`, started fresh to review each task for bugs and plan gaps, and `builder`, which writes the code in night runs only |
 | `hooks/` | One check: Claude Code can't finish its turn while the game's code doesn't compile. It runs only in a tai-unity game with the editor open and out of Play mode |
 | `rules/` | `Architecture`, `Solid`, `Conventions`, `Git`, `Unity`, `Docs`: read only by the tasks that need them |
 | `templates/` | The game's starting docs and settings (with a blank `STACK.md`), a plan, the feature and Bootstrap READMEs |

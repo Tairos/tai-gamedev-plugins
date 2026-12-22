@@ -1,8 +1,8 @@
 {
   "name": "tai-unity",
   "displayName": "TAI Unity",
-  "version": "1.1.0",
-  "description": "Build Unity games feature by feature: plans, a fresh builder and checker for each task, one commit per feature with Bootstrap last, overnight runs, and lessons that flow back into the rules.",
+  "version": "1.2.0",
+  "description": "Build Unity games feature by feature: plans, a fresh checker that reviews each task for bugs and plan gaps, one commit per feature with Bootstrap last, overnight runs, and lessons that flow back into the rules.",
   "author": {
     "name": "Tairos"
   },
