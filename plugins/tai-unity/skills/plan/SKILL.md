@@ -1,9 +1,8 @@
 ---
 name: plan
-description: Plan a change to a tai-unity game - writes a plan file split by feature, with what can go wrong and a playtest checklist, then waits for "go". With no arguments, lists the open plans.
+description: Plan a change to a tai-unity game - writes a plan file split by feature, with what can go wrong and a playtest checklist, then waits for "go". With no arguments, lists the open plans. Use when the user has an idea for the game, asks for something bigger than a small tweak, wants a plan changed, or asks which plans are open.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<idea> | <plan number>"
-disable-model-invocation: true
 ---
 
 Plan: $ARGUMENTS

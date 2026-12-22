@@ -1,12 +1,13 @@
 ---
 name: build
-description: Build an approved tai-unity plan - a fresh builder writes it, a fresh checker reviews it, then one commit per feature with Bootstrap last.
+description: Build an approved tai-unity plan - a fresh builder writes it, a fresh checker reviews it, then one commit per feature with Bootstrap last. Use when the user says "go", "build it" or "can you continue with the plan?" about a plan in Docs/Plans/, new or half built.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<plan number>"
-disable-model-invocation: true
 ---
 
-Build plan $ARGUMENTS. Its Status must be `Plan approved`, or `Building` to carry on. Set it to `Building`.
+Build plan $ARGUMENTS. With no number, it's the plan this conversation is about, or the only one with Status
+`Plan approved` or `Building`; if that leaves more than one, ask. Its Status must be `Plan approved`, or `Building` to
+carry on. A "go" from the user approves a `Plan draft`.
 
 _Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
 
@@ -43,6 +44,8 @@ that role's file says to read. Keep your own context small: read their reports, 
      `Testing`. After `--add Bootstrap`, add the plan by name (`git add Docs/Plans/NNN-short-name.md`): it was written
      before `--start`, so the script leaves it out.
 7. **Report:** Needs your input / Done / Where / **Try this** (the plan's playtest checklist, "try to break it" lines
-   included) / Next (play it, then `/tai-unity:wrapup NNN`; or `/tai-unity:test NNN play` for an AI check).
+   included) / Next (play it, then `/tai-unity:wrapup NNN`; or `/tai-unity:test NNN play` for an AI check) / **Plugin**:
+   anything in tai-unity that was wrong or had to be worked around, yours, the builder's and the checker's. Leave the
+   line out when there's nothing.
 
 Don't merge, push or enter Play mode yourself.

@@ -1,9 +1,8 @@
 ---
 name: quick
-description: A small change to a tai-unity game - a quick plan in chat, then the change, a compile check and per-feature commits on its own branch.
+description: A small change to a tai-unity game - a quick plan in chat, then the change, a compile check and per-feature commits on its own branch. Use when the user asks for a small tweak to the game, such as a number, a text, a color or a few lines in one feature.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<small change>"
-disable-model-invocation: true
 ---
 
 Small change: $ARGUMENTS

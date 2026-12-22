@@ -1,9 +1,8 @@
 ---
 name: wrapup
-description: Wrap up a played tai-unity plan - bring the feature READMEs, MAP and the plan up to date, check the per-feature commits, and ready the branch for the user to merge.
+description: Wrap up a played tai-unity plan - bring the feature READMEs, MAP and the plan up to date, check the per-feature commits, and ready the branch for the user to merge. Use when the user has played a plan and is happy with it, or says to wrap it up, close it or get it ready to merge.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<plan number>"
-disable-model-invocation: true
 ---
 
 Wrap up plan $ARGUMENTS on its branch, after the user has played it. Before the first edit, run

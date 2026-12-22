@@ -39,6 +39,9 @@ bus.
 
 ## Commands
 
+You don't have to type them. Say what you want ("go", "can you continue with the plan?", "the map didn't load after Retry",
+"I'm going to sleep, finish it") and the AI starts the command that fits. Only `init` waits for you to type it.
+
 Commands are written in Claude Code's form. In Codex, type `$tai-unity:plan` instead of `/tai-unity:plan`, and so on.
 
 | Command | What it does |
@@ -95,7 +98,8 @@ night moves on. The stash takes only that item's files: the ones you had unfinis
 - `/tai-unity:bug the Map didn't load after Retry` finds the root cause (the decision in the code, not the symptom),
   fixes it and adds four lines to `Docs/BUGS.md`: what you saw, the cause, the fix, the rule.
 - `/tai-unity:learn` turns a lesson into a rule in this plugin, so the next game starts with it. Set the plugin's
-  **Folder for new rules** option to your own copy of this repo; `learn` writes there and bumps the version.
+  **Folder for new rules** option to your own copy of this repo (in Claude Code: `/plugin` › Installed › tai-unity ›
+  Configure options); `learn` writes there and bumps the version.
 
 ## What a game looks like
 
@@ -132,7 +136,7 @@ Each feature owns its names in its README's **Names** table. Before naming somet
 | `agents/` | `builder` and `checker`, started fresh for each task |
 | `rules/` | `Architecture`, `Solid`, `Conventions`, `Git`, `Unity`, `Docs`: read only by the tasks that need them |
 | `templates/` | The game's starting docs and settings (with a blank `STACK.md`), a plan, the feature and Bootstrap READMEs |
-| `scripts/` | `feature-changes.sh` (changes grouped by feature, stages one group) and `find-name.sh` (is a name taken?) |
+| `scripts/` | `feature-changes.sh` (keeps your unfinished files apart, groups the task's by feature, stages or stashes them), its test `feature-changes.test.sh`, and `find-name.sh` (is a name taken?) |
 
-Every command except `rules` is hidden from the AI until you ask for it, so the plugin adds almost nothing to each step's
-context.
+The AI always sees each command's one-paragraph description, so it knows when to start it, and reads the rest only when it
+does. `init` stays hidden until you type it.

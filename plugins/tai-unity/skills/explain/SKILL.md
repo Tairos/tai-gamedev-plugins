@@ -1,9 +1,8 @@
 ---
 name: explain
-description: Explain where something is in a tai-unity game and how it works. Read-only.
+description: Explain where something is in a tai-unity game and how it works. Read-only. Use when the user asks where something is, how it works, or which number to change.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<thing to find or explain>"
-disable-model-invocation: true
 ---
 
 Explain: $ARGUMENTS. Change nothing.

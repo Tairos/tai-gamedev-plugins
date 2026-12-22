@@ -29,6 +29,9 @@ Before writing or changing code, load the `tai-unity:rules` skill: it says which
 
 ## Commands (tai-unity plugin)
 
+The user doesn't have to type these: plain words work too. "Go" builds the plan, "the map didn't load" is a bug, "I'm going
+to sleep, finish it" is a night run. Load the skill that fits and follow it.
+
 | Say | What happens |
 |---|---|
 | `/tai-unity:plan <idea>` | A plan in `Docs/Plans/`, then wait for "go". No arguments: the open plans |

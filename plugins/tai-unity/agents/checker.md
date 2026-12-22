@@ -34,3 +34,6 @@ You get the plan file path, if there is one, and its Risk.
 
 Reply with "No findings", or a numbered list, most serious first, one line each:
 `file:line — rule (for example Solid 6) — what breaks, as one concrete scenario — the fix`
+
+If something in the plugin itself was wrong or had to be worked around (a script, a command, a rule), add a last line:
+`Plugin: <what>`.

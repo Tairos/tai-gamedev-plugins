@@ -1,12 +1,12 @@
 ---
 name: night
-description: A night run - plans, builds, checks and commits a whole list of tai-unity changes one after another without waiting for the user, and leaves a morning report.
+description: A night run - plans, builds, checks and commits a whole list of tai-unity changes one after another without waiting for the user, and leaves a morning report. Use only when the user says they are going to sleep or will be away and wants the work finished meanwhile, never just because a task is long.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<list of things to build>"
-disable-model-invocation: true
 ---
 
-A night run. The list: $ARGUMENTS (if empty, use the list the user gave in this conversation; if there's none, ask).
+A night run. The list: $ARGUMENTS (if empty, use the list the user gave in this conversation, or the plan in progress when
+they say "finish it"; if there's neither, ask now, before they leave).
 
 _Paths below are relative to this skill's folder: turn them into full paths before reading or running them. If `../../rules/` isn't there, stop and say this skill needs the full tai-unity plugin in a coding agent such as Claude Code or Codex. If the request above is still a literal placeholder, use the user's message._
 
@@ -16,7 +16,8 @@ decision down, and carry on.
 ## Set up
 
 1. `unity status` must show the editor on this project. If it doesn't, write that in the night report and stop.
-2. Create the branch `night/YYYY-MM-DD` from `main`, and `Docs/Nights/YYYY-MM-DD.md` from the format below.
+2. Create the branch `night/YYYY-MM-DD` from `main`, and `Docs/Nights/YYYY-MM-DD.md` from the format below. If the night is
+   for finishing a plan that's already being built, stay on that plan's branch instead.
 3. Split the list into items. Put an item that another one needs first.
 
 ## Each item, one at a time (there's one Unity editor)
@@ -61,5 +62,7 @@ decision down, and carry on.
 - **Decided for you:** each choice, with the other options, or "Nothing"
 - **Checked:** compile, tests (n passed), Play check (errors, AI checks)
 - **Try this:** the playtest checklist, "try to break it" lines included
-- **Skipped because:** … (only when skipped; the stash is `night: <item> (failed)`)
+- **Your files:** each file you had changed that this item changed too, not committed (only when there is one)
+- **Skipped because:** … (only when skipped; the work and its plan are in the stash `night: <item> (failed)`)
+- **Plugin:** anything in tai-unity that was wrong or had to be worked around (only when there is something)
 ```

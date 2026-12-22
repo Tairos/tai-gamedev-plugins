@@ -1,9 +1,8 @@
 ---
 name: test
-description: Test a built tai-unity plan - compile and run its tests, then hand the playtest checklist to the user. With "play", the AI plays it once.
+description: Test a built tai-unity plan - compile and run its tests, then hand the playtest checklist to the user. With "play", the AI plays it once. Use when the user asks to test or check a built plan, or wants to know what to try; add "play" only when they ask the AI to play it.
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<plan number> [play]"
-disable-model-invocation: true
 ---
 
 Test: $ARGUMENTS. Work on the plan's branch, in the user's checkout.

@@ -1,9 +1,8 @@
 ---
 name: bug
-description: Fix a bug the user saw in a tai-unity game - find the root cause (the decision in the code, not the symptom), fix it, and record it in Docs/BUGS.md with the rule it teaches.
+description: Fix a bug the user saw in a tai-unity game - find the root cause (the decision in the code, not the symptom), fix it, and record it in Docs/BUGS.md with the rule it teaches. Use when the user describes something wrong in the game, such as "the map didn't load after Retry" or "the jump feels stuck", even if they never say "bug".
 compatibility: Needs a coding agent with the full tai-unity plugin installed and access to the Unity project, git and the Unity CLI, such as Claude Code or Codex. Not for chat apps.
 argument-hint: "<what you saw>"
-disable-model-invocation: true
 ---
 
 A bug the user saw: $ARGUMENTS

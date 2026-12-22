@@ -44,3 +44,4 @@ You build what your brief asks, in a Unity game set up with tai-unity. The game'
 **Checked:** compile, tests (n passed), Play check (when asked)
 **Decided:** choices the plan didn't cover, or "None"
 **Problems:** what you couldn't do, or "None"
+**Plugin:** anything in tai-unity that was wrong or had to be worked around (a script, a command, a rule), or "None"
